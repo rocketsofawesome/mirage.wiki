@@ -2,21 +2,21 @@
 
 Usually, `npm link` is a solid choice for developing `node_modules` locally. But our dependencies would need some maintenance first.
 
-For now, I developed `mirage` alongside `quark-ui` by doing the following.
+For now, I developed `mirage` alongside `quark-ui` by doing the following:
 
 `cd` into `mirage` within parent project — in this case, `quark-ui`:
 
 ```
-cd node_modules/@rocketsofawesome/mirage
+cd node_modules/\@rocketsofawesome/mirage
 ```
 
 Run `npm install`.
 
 Apply your changes to files in `src` folder.
 
-Run `npm predeploy`.
+Run `npm run predeploy`.
 
-Parent project should be recompiling at this point.
+At this point, parent project should be recompiling.
 
 Confirm that new changes are present in `quark-ui`.
 
