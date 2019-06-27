@@ -22,8 +22,10 @@ Confirm that new changes are present in `quark-ui`.
 
 Apply those changes to local repository of `mirage`.
 
+When the feature is ready, run `npm version patch` to add a commit that updates version in `package.json`.
+
 Push changes to GitHub.
 
-No need to build `mirage` after each change. Example PR: https://github.com/rocketsofawesome/mirage/pull/103.
+No need to build `mirage` after each change. Example PR: https://github.com/rocketsofawesome/mirage/pull/108.
 
 Let me know if guide can be improved!
