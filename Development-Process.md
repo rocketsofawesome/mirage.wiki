@@ -1,31 +1,69 @@
 # Developing Locally
 
-Usually, `npm link` is a solid choice for developing `node_modules` locally. But our dependencies would need some maintenance first.
+## Introduction
 
-For now, I developed `mirage` alongside `quark-ui` by doing the following:
+Use `npm link` to develop Mirage and Thor locally.
 
-`cd` into `mirage` within parent project — in this case, `quark-ui`:
+Goal is to quickly make Mirage changes and see them appear on local Thor server, while conveniently pushing those changes to GitHub.
+
+Strategy tells Thor to use `@rocketsofawesome/mirage` package from local Mirage `build` folder.
+
+## Setup
+
+Go into local `mirage` folder, prepare project, and initialize `npm link`:
 
 ```
-cd node_modules/\@rocketsofawesome/mirage
+cd mirage
+
+nvm use 10.15.3
+npm install
+
+# Compile project into build folder
+npm run predeploy
+
+# Initialize linking
+npm link
 ```
 
-Run `npm install`.
+Go into local `thor` folder, prepare project, and link to local `mirage`:
 
-Apply your changes to files in `src` folder.
+```
+cd thor
 
-Run `npm run predeploy`.
+nvm use 10.15.3
+npm install
 
-At this point, parent project should be recompiling.
+# Finalize linking
+npm link @rocketsofawesome/mirage
+```
 
-Confirm that new changes are present in `quark-ui`.
+## Development
 
-Apply those changes to local repository of `mirage`.
+Run Thor server:
+
+```
+npm run dev
+```
+
+Make change in local Mirage and then rebuild:
+
+```
+# Run in local mirage
+npm run predeploy
+```
+
+Local Thor server should pick up changes and restart automatically.
+
+## Versioning
 
 When the feature is ready, run `npm version patch` to add a commit that updates version in `package.json`.
 
-Push changes to GitHub.
+Merge PR and wait for new version to get published.
 
-No need to build `mirage` after each change. Example PR: https://github.com/rocketsofawesome/mirage/pull/108.
+After published, update package on Thor:
 
-Let me know if guide can be improved!
+```
+npm install @rocketsofawesome/mirage@latest --save
+```
+
+Feel free to improve guide!
