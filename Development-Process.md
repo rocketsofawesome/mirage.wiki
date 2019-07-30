@@ -56,13 +56,14 @@ Local Thor server should pick up changes and restart automatically.
 
 ## Versioning
 
-When the feature is ready, run `npm version patch` to add a commit that updates version in `package.json`.
+When the feature is ready, run `npm version patch` in local `mirage`, to add commit that updates version in `package.json`.
 
-Merge PR and wait for new version to get published.
+Push to GitHub, merge PR, and wait for new version to get published.
 
-After published, update package on Thor:
+After published, update package in local `thor`:
 
 ```
+# Updates package.json and package-lock.json
 npm install @rocketsofawesome/mirage@latest --save
 ```
 
