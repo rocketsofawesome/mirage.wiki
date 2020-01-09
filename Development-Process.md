@@ -22,7 +22,7 @@ npm install
 npm run predeploy
 
 # Initialize linking
-npm link
+sudo npm link
 ```
 
 Go into local `thor` folder, prepare project, and link to local `mirage`:
