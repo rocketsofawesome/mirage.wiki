@@ -57,7 +57,10 @@ Local Thor server should pick up changes and restart automatically.
 ## Testing
 
 Make sure you've installed [watchman](https://facebook.github.io/watchman/docs/install.html) by running `brew install watchman`
+
 Run `npm test` to run the test suite
+
+If you've made changes to any components that rely on snapshot testing, you'll need to generate new snapshots as the old ones will be stale. Run `npm test -- -u`
 
 ## Versioning
 
