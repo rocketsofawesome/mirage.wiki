@@ -54,6 +54,11 @@ npm run predeploy
 
 Local Thor server should pick up changes and restart automatically.
 
+## Testing
+
+Make sure you've installed [watchman](https://facebook.github.io/watchman/docs/install.html) by running `brew install watchman`
+Run `npm test` to run the test suite
+
 ## Versioning
 
 When the feature is ready, run `npm version patch` in local `mirage`, to add commit that updates version in `package.json`.
